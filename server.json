@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.myjoyu/myjoyu",
+  "title": "myjoyu",
+  "description": "Japanese adult video database: performers, works, price history",
+  "version": "1.0.0",
+  "websiteUrl": "https://myjoyu.com/api/docs",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://myjoyu.com/mcp"
+    }
+  ]
+}
