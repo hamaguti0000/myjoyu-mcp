@@ -89,6 +89,29 @@ Streamable HTTP transport. No API key required.
 - Please link back to the page URL included in each response.
 - Data is reference information and may be incomplete or out of date.
 
+## Gemini CLI extension
+
+This repository is also a [Gemini CLI](https://geminicli.com) extension.
+Install it from GitHub (requires `git`):
+
+```sh
+gemini extensions install https://github.com/hamaguti0000/myjoyu-mcp
+```
+
+Then restart Gemini CLI. The `gemini-extension.json` manifest at the
+repository root registers the `myjoyu` MCP server, pointing at the hosted
+Streamable HTTP endpoint `https://myjoyu.com/mcp` — no local server process
+and no API key are required. The tools listed above (`search_actresses`,
+`get_actress`, `search_works`, `get_work`, `get_price_history`) become
+available in Gemini CLI. Adults only (18+).
+
+Update or remove it with:
+
+```sh
+gemini extensions update myjoyu-mcp
+gemini extensions uninstall myjoyu-mcp
+```
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

@@ -1,0 +1,10 @@
+{
+  "name": "myjoyu-mcp",
+  "version": "1.0.0",
+  "description": "Japanese adult video database (adults only, 18+): search performers and works and view recorded price history via the myjoyu.com MCP server.",
+  "mcpServers": {
+    "myjoyu": {
+      "httpUrl": "https://myjoyu.com/mcp"
+    }
+  }
+}
