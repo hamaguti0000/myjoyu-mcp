@@ -60,3 +60,39 @@ For clients that only support stdio servers, use `mcp-remote`:
 - Please keep request volume moderate (rate limit applies).
 - Please link back to the page URL included in each response.
 - Data is reference information and may be incomplete or out of date.
+
+## Run locally (stdio)
+
+This repository also contains a dependency-free Python stdio server
+(`server.py`) that forwards JSON-RPC messages to the remote endpoint above.
+It requires only Python 3.9+ (standard library only).
+
+```sh
+python3 server.py
+```
+
+Or with Docker:
+
+```sh
+docker build -t myjoyu-mcp .
+docker run -i --rm myjoyu-mcp
+```
+
+MCP client configuration (stdio):
+
+```json
+{
+  "mcpServers": {
+    "myjoyu": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "myjoyu-mcp"]
+    }
+  }
+}
+```
+
+Set `MYJOYU_MCP_URL` to override the remote endpoint.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
