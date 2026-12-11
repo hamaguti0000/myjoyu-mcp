@@ -1,5 +1,7 @@
 # myjoyu MCP Server
 
+[![hamaguti0000/myjoyu-mcp MCP server](https://glama.ai/mcp/servers/hamaguti0000/myjoyu-mcp/badges/score.svg)](https://glama.ai/mcp/servers/hamaguti0000/myjoyu-mcp)
+
 Japanese adult video database: performers, works, price history.
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server for
