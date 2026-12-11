@@ -2,70 +2,17 @@
 
 Japanese adult video database: performers, works, price history.
 
-A remote [Model Context Protocol](https://modelcontextprotocol.io) server and REST API for [myjoyu.com](https://myjoyu.com), a database of Japanese adult video performers and works with recorded price history across stores. Free, no authentication. Adults only (18+).
+A [Model Context Protocol](https://modelcontextprotocol.io) server for
+[myjoyu.com](https://myjoyu.com), a database of Japanese adult video
+performers and works with recorded price history across stores. Free, no
+authentication. Adults only (18+).
 
-## MCP endpoint
-
-```
-https://myjoyu.com/mcp
-```
-
-Streamable HTTP transport. No API key required.
-
-### Configuration example
-
-```json
-{
-  "mcpServers": {
-    "myjoyu": {
-      "type": "http",
-      "url": "https://myjoyu.com/mcp"
-    }
-  }
-}
-```
-
-For clients that only support stdio servers, use `mcp-remote`:
-
-```json
-{
-  "mcpServers": {
-    "myjoyu": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "https://myjoyu.com/mcp"]
-    }
-  }
-}
-```
-
-## Tools
-
-| Tool | Description |
-| --- | --- |
-| `search_actresses` | Search performers by name prefix (stage name or reading; kana variants accepted) |
-| `get_actress` | Performer profile and number of works by id |
-| `search_works` | Search works by product code (zero-padding variants accepted, e.g. `JUQ-545`) or title prefix |
-| `get_work` | Work details, performers, and current price per delivery format |
-| `get_price_history` | Recorded price history of a work per delivery format, thinned to daily points |
-
-## REST API
-
-- Base: `https://myjoyu.com/api/v1/`
-- OpenAPI 3.1: https://myjoyu.com/api/v1/openapi.json
-- Documentation: https://myjoyu.com/api/docs
-
-## Notes
-
-- Prefix search only; results are capped and there is no total-count field.
-- Please keep request volume moderate (rate limit applies).
-- Please link back to the page URL included in each response.
-- Data is reference information and may be incomplete or out of date.
+This repository contains a self-contained stdio MCP server (`server.py`,
+Python standard library only). The tool definitions and JSON-RPC handling
+are implemented locally in this repository; tool calls query the public
+myjoyu REST API (`https://myjoyu.com/api/v1/...`) directly.
 
 ## Run locally (stdio)
-
-This repository also contains a dependency-free Python stdio server
-(`server.py`) that forwards JSON-RPC messages to the remote endpoint above.
-It requires only Python 3.9+ (standard library only).
 
 ```sh
 python3 server.py
@@ -91,7 +38,56 @@ MCP client configuration (stdio):
 }
 ```
 
-Set `MYJOYU_MCP_URL` to override the remote endpoint.
+Set `MYJOYU_API_BASE` to override the API base URL
+(default: `https://myjoyu.com/api/v1`).
+
+## Tools
+
+| Tool | Description |
+| --- | --- |
+| `search_actresses` | Search performers by name prefix (stage name or reading; kana variants accepted) |
+| `get_actress` | Performer profile and number of works by id |
+| `search_works` | Search works by product code (zero-padding variants accepted, e.g. `JUQ-545`) or title prefix |
+| `get_work` | Work details, performers, and current price per delivery format |
+| `get_price_history` | Recorded price history of a work per delivery format, thinned to daily points |
+
+## REST API
+
+The tools are backed by the public REST API, which can also be used
+directly:
+
+- Base: `https://myjoyu.com/api/v1/`
+- OpenAPI 3.1: https://myjoyu.com/api/v1/openapi.json
+- Documentation: https://myjoyu.com/api/docs
+
+## Hosted endpoint
+
+myjoyu.com also offers a hosted MCP endpoint for clients that prefer not
+to run a local server:
+
+```
+https://myjoyu.com/mcp
+```
+
+Streamable HTTP transport. No API key required.
+
+```json
+{
+  "mcpServers": {
+    "myjoyu": {
+      "type": "http",
+      "url": "https://myjoyu.com/mcp"
+    }
+  }
+}
+```
+
+## Notes
+
+- Prefix search only; results are capped and there is no total-count field.
+- Please keep request volume moderate (rate limit applies).
+- Please link back to the page URL included in each response.
+- Data is reference information and may be incomplete or out of date.
 
 ## License
 
