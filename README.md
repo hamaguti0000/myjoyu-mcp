@@ -41,6 +41,23 @@ MCP client configuration (stdio):
 Set `MYJOYU_API_BASE` to override the API base URL
 (default: `https://myjoyu.com/api/v1`).
 
+## Package definitions
+
+This repository also contains package definitions for distribution
+registries. Publishing to a registry is done by the maintainer; if a
+registry page for a package does not exist yet, use the source, Docker,
+or hosted options above/below instead.
+
+- Python (`pyproject.toml`, package name `myjoyu-mcp`): builds a wheel
+  that installs a `myjoyu-mcp` command. No dependencies beyond the
+  Python 3 standard library.
+- npm (`package.json`, package name `myjoyu-mcp`): the `myjoyu-mcp`
+  command is a small Node.js launcher (`bin/myjoyu-mcp.js`) that starts
+  `server.py`, so Python 3 must be installed and on `PATH`. Node.js 18+
+  is required for the launcher itself.
+- Docker (`Dockerfile`): builds a self-contained image; the image name
+  on a registry depends on the publisher's registry account/namespace.
+
 ## Tools
 
 | Tool | Description |

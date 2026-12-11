@@ -1,0 +1,31 @@
+{
+  "name": "myjoyu-mcp",
+  "version": "1.1.0",
+  "description": "MCP server for the myjoyu.com Japanese adult video database (performers, works, price history). Adults only (18+). Requires Python 3 on PATH.",
+  "license": "MIT",
+  "homepage": "https://myjoyu.com/api/docs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hamaguti0000/myjoyu-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "myjoyu"
+  ],
+  "bin": {
+    "myjoyu-mcp": "bin/myjoyu-mcp.js"
+  },
+  "files": [
+    "bin/myjoyu-mcp.js",
+    "server.py",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
