@@ -1,0 +1,19 @@
+{
+  "name": "myjoyu",
+  "description": "Japanese adult video database with price history (18+). Free remote MCP server (Streamable HTTP, no authentication) at https://myjoyu.com/mcp exposing aggregate statistics from our own database only; it does not return third-party titles, images, or profiles. Adults only (18+).",
+  "version": "1.0.0",
+  "author": {
+    "name": "hamaguti0000",
+    "url": "https://github.com/hamaguti0000"
+  },
+  "homepage": "https://myjoyu.com",
+  "repository": "https://github.com/hamaguti0000/myjoyu-mcp",
+  "license": "MIT",
+  "keywords": ["database", "japan", "price-history", "entertainment", "adult", "18+", "mcp"],
+  "mcpServers": {
+    "myjoyu": {
+      "type": "http",
+      "url": "https://myjoyu.com/mcp"
+    }
+  }
+}
